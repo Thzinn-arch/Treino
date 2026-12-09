@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Treino Sheipado – Plano de treino em casa</title>
+<meta name="description" content="App gratuito que monta seu plano de treino em casa, sem academia: corrida, flexões, abdominal, prancha e mais. Sem cadastro e sem coletar seus dados.">
+<meta property="og:title" content="Treino Sheipado – Plano de treino em casa">
+<meta property="og:description" content="Monte seu plano de treino em casa, de graça. Sem cadastro, sem senha, sem pagamento.">
+<meta name="claude:search" content="Protótipo de app de treino em português. A pessoa informa peso, idade, altura, meta de peso, tempo diário e quantas repetições aguenta, e recebe um plano semanal de corrida e peso corporal adaptado à rotina, com checklist, data-alvo escolhida pela pessoa e espaço para cadastrar outros esportes. Parecido com apps de fitness e planejadores de treino.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--mut:#6b6a65;--ac:#e4572e;--ac2:#2e7d5b;--bd:#e3e1da}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141413;--card:#1f1f1d;--tx:#f2f1ec;--mut:#a09f98;--ac:#ff7a50;--ac2:#4fb98a;--bd:#33332f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141413;--card:#1f1f1d;--tx:#f2f1ec;--mut:#a09f98;--ac:#ff7a50;--ac2:#4fb98a;--bd:#33332f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0}h2{font-size:16px;margin:0 0 10px}
+.tag{display:inline-block;font-size:11px;background:var(--ac);color:#fff;border-radius:99px;padding:2px 9px;vertical-align:middle}
+.sub{color:var(--mut);font-size:13px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:14px}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button{flex:1;padding:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+label{font-size:12px;color:var(--mut);display:block}
+input[type=number],input[type=time],input[type=date],input[type=text]{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font-size:15px;margin-top:3px}
+.days{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.days label{display:flex;align-items:center;gap:4px;color:var(--tx);font-size:13px;border:1px solid var(--bd);padding:6px 9px;border-radius:99px}
+.btn{width:100%;padding:12px;border:0;border-radius:10px;background:var(--ac);color:#fff;font-size:15px;font-weight:600;cursor:pointer;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats b{display:block;font-size:20px}.stats span{font-size:11px;color:var(--mut)}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--ac2);width:0;transition:width .3s}
+.dsel{display:flex;gap:5px;overflow-x:auto;margin-bottom:12px}
+.dsel button{flex:0 0 auto;padding:8px 12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;cursor:pointer;font-size:13px}
+.dsel button.on{border-color:var(--ac);color:var(--ac);font-weight:700}
+.ex{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--bd)}
+.ex:first-of-type{border-top:0}
+.ex input{width:22px;height:22px;accent-color:var(--ac2)}
+.ex .t{font-size:12px;color:var(--mut);min-width:48px}
+.ex .n{flex:1}.ex .n small{display:block;color:var(--mut)}
+.done .n b{text-decoration:line-through;color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+.hero{background:var(--card);border:1px solid var(--ac);border-radius:14px;padding:14px;margin-bottom:14px}.hero h2{font-size:18px}.hero ol{margin:8px 0;padding-left:20px;font-size:14px}.hero .seg{font-size:13px;color:var(--mut);margin:0}
+.chip.sel{background:var(--ac);border-color:var(--ac);color:#fff}
+.alts{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 12px 58px}
+.bt{display:flex;flex-direction:column;gap:4px}
+.alts a{font-size:13px}
+textarea{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font-size:14px;margin-top:3px;font-family:inherit}
+.chip{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:99px;padding:6px 11px;font-size:13px;cursor:pointer}
+.warn{background:rgba(228,87,46,.12);border-radius:8px;padding:8px 10px;font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Treino Sheipado</h1>
+<div class="hero"><h2>Monte seu plano de treino em casa, sem academia</h2>
+<p style="margin:0">Um app gratuito que cria uma rotina de exercícios (corrida, flexões, abdominal, prancha e outros) de acordo com o seu peso, sua meta, o tempo que você tem por dia e o que você já aguenta fazer.</p>
+<ol><li>Preencha seus dados e escolha a data da sua meta</li><li>Escolha seus exercícios e ajuste à sua rotina</li><li>Receba o plano da semana e marque o que já fez</li></ol>
+<p class="seg"><b>É seguro:</b> não pede cadastro, senha, e-mail nem pagamento. Tudo o que você digita fica só no seu aparelho e não é enviado para ninguém, a não ser que você mesmo compartilhe seu código no ranking entre amigos. Esta é uma versão de teste, pensada para treinos leves. Em caso de dúvida de saúde, fale com um profissional.</p>
+<button class="btn" id="comecar" style="margin-top:8px">Começar</button></div>
+<p class="sub" id="cd"></p>
+<div class="tabs"><button data-t="perfil" class="on">Perfil e metas</button><button data-t="plano">Plano da semana</button><button data-t="rank">Ranking</button></div>
+
+<section id="perfil">
+<div class="card"><h2>Seus dados</h2>
+<div class="grid">
+<div><label>Peso atual (kg)<input type="number" id="peso" value="80"></label></div>
+<div><label>Meta de peso (kg)<input type="number" id="meta" value="76"></label></div>
+<div><label>Idade<input type="number" id="idade" value="25"></label></div>
+<div><label>Altura (cm)<input type="number" id="alt" value="175"></label></div>
+<div><label>Data para alcançar a meta<input type="date" id="data" value="2026-12-21"></label></div>
+</div>
+<div class="stats" style="margin-top:12px"><div><b id="imc">–</b><span>IMC</span></div><div><b id="dif">–</b><span>a perder</span></div><div><b id="sem">–</b><span>kg/semana até a data</span></div></div>
+<div id="aviso"></div>
+</div>
+
+<div class="card"><h2>Meta diária de treino</h2>
+<div class="grid">
+<div><label>Tempo por dia (min)<input type="number" id="min" value="40"></label></div>
+<div><label>Exercícios por dia (2 a 12)<input type="number" id="nex" value="5" min="2" max="12"></label></div>
+</div></div>
+
+<div class="card"><h2>Escolha seus exercícios</h2>
+<p class="note" style="margin-top:0">Toque para marcar ou desmarcar. Se você marcar mais exercícios do que cabem por dia, o app alterna entre eles ao longo da semana para variar o treino. Não consegue fazer flexão ainda? Marque a flexão na parede ou de joelhos. Depois, no plano, dá para trocar qualquer exercício por uma variação parecida.</p>
+<div class="days" id="exs"></div></div>
+
+<div class="card"><h2>Quanto você consegue fazer hoje</h2>
+<p class="note" style="margin-top:0">O app calcula as séries a partir disso, sem te estourar.</p>
+<div class="grid">
+<div><label>Flexões seguidas<input type="number" id="mf" value="12"></label></div>
+<div><label>Abdominais seguidos<input type="number" id="ma" value="25"></label></div>
+<div><label>Polichinelos seguidos<input type="number" id="mp" value="40"></label></div>
+<div><label>Prancha (segundos)<input type="number" id="mpr" value="30"></label></div>
+</div></div>
+
+<div class="card"><h2>Outros esportes e atividades</h2>
+<p class="note" style="margin-top:0">Pratica algum esporte ou tem um compromisso fixo? Adicione aqui e ele aparece no plano, com aviso se bater com o horário do treino.</p>
+<div class="days" id="sug" style="margin-bottom:10px"></div>
+<div class="grid"><div style="grid-column:1/-1"><label>Nome da atividade<input type="text" id="an" placeholder="Ex.: futebol, natação, dança"></label></div>
+<div><label>Início<input type="time" id="ah" value="18:00"></label></div>
+<div><label>Duração (min)<input type="number" id="ad" value="60"></label></div></div>
+<label style="margin-top:10px">Dias da semana</label><div class="days" id="adias"></div>
+<p class="note" id="amsg"></p>
+<button class="btn" id="aadd" style="background:var(--ac2)">Adicionar atividade</button>
+<div id="alist" style="margin-top:8px"></div></div>
+
+<div class="card"><h2>Sua rotina</h2>
+<div class="grid"><div><label>Horário de início<input type="time" id="hora" value="05:00"></label></div></div>
+<label style="margin-top:10px">Dias de treino</label>
+<div class="days" id="dias"></div>
+<p class="note">Escolha os dias em que você pode treinar.</p>
+<button class="btn" id="gerar">Gerar meu plano</button>
+</div>
+</section>
+
+<section id="plano" hidden>
+<div class="card"><h2>Progresso da semana</h2><div class="bar"><i id="pb"></i></div><span class="note" id="pt"></span>
+<div class="stats" style="margin-top:10px"><div><b id="sp">0</b><span>pontos</span></div><div><b id="sn">Iniciante</b><span>nível</span></div><div><b id="ss">0</b><span>dias seguidos</span></div></div>
+<p class="note" style="margin-bottom:0">Cada exercício vale 10 pontos, cada atividade extra vale 15 e completar um dia inteiro dá 20 de bônus.</p></div>
+<div class="dsel" id="dsel"></div>
+<div class="card" id="dia"></div>
+</section>
+<section id="rank" hidden>
+<div class="card"><h2>Seu perfil no ranking</h2>
+<div class="grid"><div><label>Apelido<input type="text" id="rn" maxlength="20" placeholder="Como quer aparecer"></label></div>
+<div><label>Cidade ou bairro (opcional)<input type="text" id="rc" maxlength="30" placeholder="Ex.: Zona Sul"></label></div></div>
+<label style="margin-top:10px">Seu código (envie para os amigos)<input type="text" id="rcod" readonly></label>
+<button class="btn" id="rcopy" style="margin-top:8px">Copiar meu código</button>
+<p class="note">O código leva só seu apelido, sua cidade (se preencher) e seus pontos. Nada é enviado para nenhum servidor: você escolhe com quem compartilhar.</p></div>
+<div class="card"><h2>Adicionar um amigo</h2>
+<label>Cole aqui o código que ele te enviou<textarea id="rcol" rows="2" placeholder="TS1:..."></textarea></label>
+<button class="btn" id="radd" style="background:var(--ac2)">Adicionar ao ranking</button>
+<p class="note" id="rmsg"></p></div>
+<div class="card"><h2>Ranking</h2><div id="rlist"></div>
+<p class="note">Os pontos de cada amigo são os da hora em que ele gerou o código. Peça um código novo para atualizar. Um ranking automático da região precisa de um servidor para guardar as pontuações de todo mundo, e esta versão funciona por códigos, entre amigos.</p></div>
+</section>
+</main>
+
+<script>
+const NOMES=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+const $=id=>document.getElementById(id);
+let st={dias:[1,2,3,4,5],sel:1,chk:{},plano:null,atv:[],f:{},nid:1,exs:["Corrida","Flexões","Polichinelos","Abdominal","Prancha"]};
+try{const s=localStorage.getItem("treino-v1");if(s)st=Object.assign(st,JSON.parse(s))}catch(e){}
+function save(){try{localStorage.setItem("treino-v1",JSON.stringify(st))}catch(e){}}
+
+$("dias").innerHTML=NOMES.map((n,i)=>`<label><input type="checkbox" value="${i}">${n}</label>`).join("");
+document.querySelectorAll("#dias input").forEach(c=>{c.checked=st.dias.includes(+c.value);c.onchange=()=>{st.dias=[...document.querySelectorAll("#dias input:checked")].map(x=>+x.value)}});
+
+function calc(){
+ const p=+$("peso").value,m=+$("meta").value,h=+$("alt").value/100;
+ $("imc").textContent=h?(p/(h*h)).toFixed(1):"–";
+ const d=p-m;$("dif").textContent=(d>0?d.toFixed(1):"0")+" kg";
+ const alvo=new Date(($("data").value||"2026-12-21")+"T23:59:59"),dias=Math.ceil((alvo-new Date())/864e5);
+ const kgSem=d>0&&dias>0?d/(dias/7):0;$("sem").textContent=kgSem.toFixed(1);
+ $("aviso").innerHTML=kgSem>1?`<div class="warn">Perder mais de ~1 kg por semana não é realista nem saudável. Com esse prazo, o treino vai definir e reduzir medidas, mas o peso na balança pode ficar acima da meta. Vale ajustar a meta ou o prazo.</div>`:"";
+ $("cd").textContent=dias>0?`Faltam ${dias} dia${dias>1?"s":""} para ${alvo.toLocaleDateString("pt-BR")}.`:"A data da meta já passou. Escolha uma nova data.";
+}
+document.querySelectorAll("#perfil input").forEach(i=>i.addEventListener("input",calc));
+
+function hm(min){const[a,b]=$("hora").value.split(":").map(Number);const t=a*60+b+min;return String(Math.floor(t/60)%24).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
+
+const EX={
+"Flexão na parede":c=>`3 séries de ${Math.round(15*c.f)} • 30s de pausa`,
+"Flexão de joelhos":c=>`3 séries de ${Math.max(6,Math.round(c.mf*0.8*c.f))} • 40s de pausa`,
+"Prancha de joelhos":c=>`3 séries de ${Math.max(15,Math.round(c.mpr*0.8*c.f))}s • 30s de pausa`,
+"Agachamento na cadeira":c=>`3 séries de ${Math.round(12*c.f)} (sentar e levantar) • 30s de pausa`,
+"Marcha no lugar":c=>`3 séries de 40s • 30s de pausa`,
+"Flexões":c=>`4 séries de ${Math.max(3,Math.round(c.mf*0.5*c.f))} • 45s de pausa`,
+"Flexão inclinada (mãos no banco)":c=>`3 séries de ${Math.max(5,Math.round(c.mf*0.6*c.f))} • 40s de pausa`,
+"Flexão diamante":c=>`3 séries de ${Math.max(3,Math.round(c.mf*0.3*c.f))} • 45s de pausa`,
+"Tríceps no banco":c=>`3 séries de ${Math.max(6,Math.round(c.mf*0.6*c.f))} • 40s de pausa`,
+"Polichinelos":c=>`3 séries de ${Math.max(10,Math.round(c.mp*0.6*c.f))} • 30s de pausa`,
+"Burpee":c=>`3 séries de ${Math.max(5,Math.round(c.mf*0.4*c.f))} • 45s de pausa`,
+"Mountain climber":c=>`3 séries de 20s • 30s de pausa`,
+"Abdominal":c=>`3 séries de ${Math.max(8,Math.round(c.ma*0.6*c.f))} • 30s de pausa`,
+"Abdominal bicicleta":c=>`3 séries de ${Math.max(10,Math.round(c.ma*0.5*c.f))} • 30s de pausa`,
+"Elevação de pernas":c=>`3 séries de ${Math.max(8,Math.round(c.ma*0.4*c.f))} • 30s de pausa`,
+"Prancha":c=>`3 séries de ${Math.max(15,Math.round(c.mpr*0.7*c.f))}s • 30s de pausa`,
+"Prancha lateral":c=>`2 séries de ${Math.max(10,Math.round(c.mpr*0.5*c.f))}s por lado • 30s de pausa`,
+"Agachamento":c=>`3 séries de ${Math.round(15*c.f)} • 30s de pausa`,
+"Agachamento com salto":c=>`3 séries de ${Math.round(10*c.f)} • 40s de pausa`,
+"Afundo (passada)":c=>`3 séries de ${Math.round(10*c.f)} por perna • 30s de pausa`,
+"Ponte de glúteos":c=>`3 séries de ${Math.round(15*c.f)} • 30s de pausa`
+};
+const TODOS=["Corrida",...Object.keys(EX)];
+let aberto=null,como=null,todos=true;
+const GRUPOS=[
+["Caminhada rápida","Corrida"],
+["Flexão na parede","Flexão inclinada (mãos no banco)","Flexão de joelhos","Flexões","Flexão diamante","Tríceps no banco"],
+["Marcha no lugar","Polichinelos","Mountain climber","Burpee"],
+["Abdominal","Abdominal bicicleta","Elevação de pernas"],
+["Prancha de joelhos","Prancha","Prancha lateral"],
+["Agachamento na cadeira","Ponte de glúteos","Agachamento","Afundo (passada)","Agachamento com salto"]
+];
+function grupoDe(n){return GRUPOS.find(g=>g.includes(n))}
+function txtEx(n,dur,f){
+ if(n=="Corrida")return `${dur} min em ritmo confortável (conversando)`;
+ if(n=="Caminhada rápida")return `${dur} min em passo acelerado`;
+ const c=Object.assign({mf:12,ma:25,mp:40,mpr:30},st.ctx||{},{f:f||1});
+ return EX[n]?EX[n](c):"";
+}
+function altHtml(i,x){
+ const g=grupoDe(x.n);if(!g)return"";
+ return `<div class="alts"><span class="note" style="width:100%">Trocar por (do mais leve ao mais puxado):</span>${g.map(a=>`<button type="button" class="chip ${a==x.n?"sel":""}" data-alt="${i}" data-n="${a}">${a}</button>`).join("")}<button type="button" class="chip" data-todos="1">${todos?"✓ ":""}Trocar em todos os dias</button></div>`;
+}
+$("dia").addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t||!st.plano)return;
+ const d=t.dataset;
+ if(d.tr!==undefined){const k=st.sel+"-"+d.tr;aberto=aberto===k?null:k;render()}
+ else if(d.co!==undefined){const k=st.sel+"-"+d.co;como=como===k?null:k;render()}
+ else if(d.todos!==undefined){todos=!todos;render()}
+ else if(d.alt!==undefined){
+  const x=st.plano[st.sel][+d.alt],novo=d.n,velho=x.n;
+  if(novo!=velho){
+   if(todos)Object.values(st.plano).forEach(l=>l.forEach(y=>{if(y.n==velho){y.n=novo;y.txt=txtEx(novo,y.dur,y.f)}}));
+   else{x.n=novo;x.txt=txtEx(novo,x.dur,x.f)}
+  }
+  aberto=null;save();render();
+ }
+});
+function chips(){
+ $("exs").innerHTML=TODOS.map(n=>`<button type="button" class="chip ${st.exs.includes(n)?"sel":""}" data-n="${n}">${n}</button>`).join("");
+ document.querySelectorAll("#exs button").forEach(b=>b.onclick=()=>{const n=b.dataset.n;st.exs=st.exs.includes(n)?st.exs.filter(x=>x!=n):[...st.exs,n];save();chips()});
+}
+chips();
+$("comecar").onclick=()=>$("perfil").scrollIntoView({behavior:"smooth"});
+function gerar(){
+ const T=+$("min").value||30,N=Math.min(12,Math.max(2,+$("nex").value||5));
+ const c={mf:+$("mf").value,ma:+$("ma").value,mp:+$("mp").value,mpr:+$("mpr").value,f:1};
+ st.ctx={mf:c.mf,ma:c.ma,mp:c.mp,mpr:c.mpr};
+ let sel=TODOS.filter(n=>st.exs.includes(n));
+ if(!sel.length)sel=["Corrida","Flexões","Abdominal"];
+ const hasRun=sel.includes("Corrida"),outros=sel.filter(n=>n!="Corrida");
+ const qtd=Math.min(outros.length,N-(hasRun?1:0));
+ const plano={};
+ st.dias.forEach((d,k)=>{
+  c.f=1+0.08*k;
+  const dia=[];for(let j=0;j<qtd;j++)dia.push(outros[(k*qtd+j)%outros.length]);
+  const lista=hasRun?["Corrida",...dia]:dia;
+  const run=hasRun?Math.round(T*(lista.length>1?0.4:1)):0;
+  const each=dia.length?Math.max(2,Math.round((T-run)/dia.length)):0;
+  let cur=0;
+  plano[d]=lista.map(n=>{const dur=n=="Corrida"?run:each;const x={n,dur,f:c.f,hora:hm(cur),txt:txtEx(n,dur,c.f)};cur+=dur;return x});
+ });
+ st.base=(st.base||0)+pontos();st.plano=plano;st.chk={};st.sel=st.dias[0]??1;save();render();show("plano");
+}
+$("gerar").onclick=gerar;
+
+function show(t){if(t=="rank")rank();document.querySelectorAll("section").forEach(s=>s.hidden=s.id!=t);document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==t))}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>show(b.dataset.t));
+
+function render(){
+ if(!st.plano){$("dsel").innerHTML="";$("dia").innerHTML='<p class="note">Preencha seu perfil e toque em “Gerar meu plano”.</p>';return}
+ $("dsel").innerHTML=NOMES.map((n,i)=>`<button data-d="${i}" class="${i==st.sel?"on":""}">${n}</button>`).join("");
+ document.querySelectorAll("#dsel button").forEach(b=>b.onclick=()=>{st.sel=+b.dataset.d;save();render()});
+ const it=st.plano[st.sel];
+ if(it){
+  $("dia").innerHTML=`<h2>${NOMES[st.sel]} • ${it.reduce((a,x)=>a+x.dur,0)} min</h2>`+it.map((x,i)=>{
+   const k=st.sel+"-"+i;
+   return `<div class="ex ${st.chk[k]?"done":""}"><input type="checkbox" data-k="${k}" ${st.chk[k]?"checked":""}><span class="t">${x.hora}</span><div class="n"><b>${esc(x.n)}</b><small>${x.txt}</small></div><div class="bt"><button type="button" class="chip" data-co="${i}">Como fazer</button>${grupoDe(x.n)?`<button type="button" class="chip" data-tr="${i}">Trocar</button>`:""}</div></div>`+(como===k?comoHtml(x.n):"")+(aberto===k?altHtml(i,x):"")}).join("");
+  document.querySelectorAll("#dia input").forEach(c=>c.onchange=()=>{st.chk[c.dataset.k]=c.checked;save();render()});
+ }
+ else{$("dia").innerHTML=`<h2>${NOMES[st.sel]}</h2><p class="note">Descanso. Se quiser, uma caminhada leve de 20 min ajuda na recuperação.</p>`}
+ let tot=0,ok=0;Object.entries(st.plano).forEach(([d,l])=>l.forEach((x,i)=>{tot++;if(st.chk[d+"-"+i])ok++}));
+ for(let d=0;d<7;d++)atvDia(d).forEach(a=>{tot++;if(st.chk["a"+a.id+"-"+d])ok++});
+ const at=atvDia(st.sel);
+ if(it&&it.length){const[h0,m0]=$("hora").value.split(":").map(Number),s0=h0*60+m0,e0=s0+it.reduce((a,x)=>a+x.dur,0);let w="";at.forEach(a=>{const[ah,am]=a.hora.split(":").map(Number),s1=ah*60+am;if(s1<e0&&s1+a.dur>s0)w+=`<div class="warn">${esc(a.n)} (${a.hora}) bate com o horário do treino. Mude o horário de início ou da atividade.</div>`});if(w)$("dia").insertAdjacentHTML("beforeend",w)}
+ if(at.length)$("dia").insertAdjacentHTML("beforeend",`<h2 style="margin-top:14px">Outras atividades</h2>`+at.map(a=>{const k="a"+a.id+"-"+st.sel;return `<div class="ex ${st.chk[k]?"done":""}"><input type="checkbox" data-k="${k}" ${st.chk[k]?"checked":""}><span class="t">${a.hora}</span><div class="n"><b>${esc(a.n)}</b><small>${a.dur} min</small></div></div>`}).join(""));
+ document.querySelectorAll("#dia input").forEach(c=>c.onchange=()=>{st.chk[c.dataset.k]=c.checked;save();render()});
+ const pc=tot?Math.round(ok/tot*100):0;$("pb").style.width=pc+"%";atualizaPontos();$("pt").textContent=`${ok} de ${tot} exercícios concluídos (${pc}%)`;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function atvDia(d){return(st.atv||[]).filter(a=>a.dias.includes(d))}
+Object.entries(st.f||{}).forEach(([k,v])=>{const e=$(k);if(e)e.value=v});
+document.querySelectorAll("#perfil input[id]:not(#an)").forEach(e=>e.addEventListener("input",()=>{st.f[e.id]=e.value;save()}));
+$("adias").innerHTML=NOMES.map((n,i)=>`<label><input type="checkbox" value="${i}">${n}</label>`).join("");
+$("sug").innerHTML=["Futebol","Natação","Ciclismo","Yoga","Dança","Artes marciais","Vôlei","Caminhada"].map(s=>`<button type="button" class="chip">${s}</button>`).join("");
+document.querySelectorAll("#sug button").forEach(b=>b.onclick=()=>{$("an").value=b.textContent});
+function listaAtv(){
+ $("alist").innerHTML=st.atv.map(a=>`<div class="ex"><div class="n"><b>${esc(a.n)}</b><small>${a.dias.map(d=>NOMES[d]).join(", ")} • ${a.hora} • ${a.dur} min</small></div><button type="button" class="chip" data-r="${a.id}">Remover</button></div>`).join("");
+ document.querySelectorAll("#alist button").forEach(b=>b.onclick=()=>{st.atv=st.atv.filter(a=>a.id!=b.dataset.r);save();listaAtv();render()});
+}
+$("aadd").onclick=()=>{
+ const n=$("an").value.trim(),dias=[...document.querySelectorAll("#adias input:checked")].map(x=>+x.value);
+ if(!n||!dias.length){$("amsg").textContent="Informe o nome e escolha ao menos um dia.";return}
+ $("amsg").textContent="";
+ st.atv.push({id:st.nid++,n,dias,hora:$("ah").value||"18:00",dur:+$("ad").value||60});
+ $("an").value="";document.querySelectorAll("#adias input").forEach(x=>x.checked=false);
+ save();listaAtv();render();
+};
+listaAtv();
+const COMO={
+"Corrida":{p:["Comece com 5 min de caminhada para aquecer.","Corra num ritmo em que ainda consiga conversar.","Pise de leve, tronco ereto e ombros relaxados.","Termine com 5 min de caminhada e alongamento leve."],d:"Se faltar fôlego, alterne 1 min correndo e 1 min caminhando."},
+"Caminhada rápida":{p:["Postura ereta e olhar à frente.","Balance os braços dobrados junto ao corpo.","Passos firmes e rápidos, mas ainda dando para falar frases curtas."],d:"Calçado confortável evita dor nos pés."},
+"Flexões":{p:["Apoie as mãos no chão, um pouco mais largas que os ombros.","Corpo em linha reta da cabeça aos calcanhares, abdômen firme.","Dobre os cotovelos e desça até o peito chegar perto do chão.","Empurre o chão e volte à posição inicial."],d:"Não deixe o quadril cair nem subir. Se não conseguir, troque por flexão de joelhos ou na parede."},
+"Flexão na parede":{p:["Fique de frente para a parede, a um passo de distância.","Apoie as mãos na parede na altura dos ombros.","Dobre os cotovelos levando o peito até a parede.","Empurre e volte, mantendo o corpo reto."],d:"Quanto mais longe os pés ficarem da parede, mais difícil."},
+"Flexão inclinada (mãos no banco)":{p:["Apoie as mãos num banco firme ou degrau, um pouco mais largas que os ombros.","Corpo reto, dos pés à cabeça.","Dobre os cotovelos até o peito chegar perto do apoio.","Empurre e volte."],d:"Use um apoio que não escorregue nem se mova."},
+"Flexão de joelhos":{p:["Apoie mãos e joelhos no chão, mãos um pouco mais largas que os ombros.","Mantenha uma linha reta dos joelhos à cabeça.","Desça o peito em direção ao chão dobrando os cotovelos.","Empurre de volta."],d:"Não deixe o quadril ir para trás."},
+"Flexão diamante":{p:["Faça uma flexão com as mãos juntas, formando um losango com polegares e indicadores.","Cotovelos perto do corpo ao descer.","Suba com controle."],d:"Trabalha mais o tríceps. Se estiver difícil, faça de joelhos."},
+"Tríceps no banco":{p:["Sente na borda de um banco firme e apoie as mãos ao lado do quadril.","Tire o quadril do banco, com as pernas dobradas ou esticadas.","Dobre os cotovelos para trás até cerca de 90 graus.","Estique os braços para subir."],d:"Mantenha as costas perto do banco e os ombros longe das orelhas."},
+"Polichinelos":{p:["Em pé, pés juntos e braços ao lado do corpo.","Salte abrindo as pernas e levantando os braços acima da cabeça.","Salte de novo voltando à posição inicial.","Mantenha um ritmo constante."],d:"Aterrisse de leve, com os joelhos um pouco dobrados."},
+"Marcha no lugar":{p:["Em pé, levante um joelho de cada vez até a altura do quadril.","Balance os braços em oposição às pernas.","Mantenha o ritmo constante."],d:"Opção leve para aquecer ou para quem tem pouco fôlego."},
+"Mountain climber":{p:["Comece em prancha alta, com as mãos no chão sob os ombros.","Leve um joelho em direção ao peito.","Troque de perna rapidamente, como se corresse no chão.","Quadril baixo e abdômen firme."],d:"Se estiver difícil, vá mais devagar."},
+"Burpee":{p:["Em pé, agache e apoie as mãos no chão.","Leve os pés para trás, ficando em prancha.","Traga os pés de volta para perto das mãos.","Levante-se e dê um pequeno salto com os braços para cima."],d:"Para facilitar, tire o salto e caminhe os pés para trás e para frente."},
+"Abdominal":{p:["Deite de costas com os joelhos dobrados e os pés no chão.","Cruze os braços no peito.","Contraia a barriga e levante os ombros do chão.","Desça devagar."],d:"Não puxe o pescoço com as mãos."},
+"Abdominal bicicleta":{p:["Deite de costas, mãos leves atrás da cabeça, sem puxar o pescoço.","Levante os ombros e leve um joelho ao peito.","Gire o tronco levando o cotovelo oposto ao joelho.","Troque de lado num movimento contínuo, como pedalando."],d:"Faça devagar; ir rápido demais tira o efeito."},
+"Elevação de pernas":{p:["Deite de costas com as pernas esticadas e as mãos ao lado do corpo.","Levante as pernas juntas até ficarem na vertical.","Desça devagar, sem encostar no chão.","Mantenha a lombar apoiada."],d:"Se a lombar incomodar, dobre um pouco os joelhos."},
+"Prancha":{p:["Apoie antebraços e pontas dos pés no chão, cotovelos sob os ombros.","Corpo reto da cabeça aos calcanhares.","Contraia abdômen e glúteos.","Respire normalmente enquanto segura o tempo."],d:"Não deixe o quadril cair. Se cansar, faça a prancha de joelhos."},
+"Prancha de joelhos":{p:["Apoie antebraços e joelhos no chão, cotovelos sob os ombros.","Linha reta dos joelhos à cabeça.","Contraia o abdômen e segure o tempo."],d:"Boa porta de entrada para a prancha completa."},
+"Prancha lateral":{p:["Deite de lado e apoie o antebraço no chão, com o cotovelo sob o ombro.","Levante o quadril formando uma linha reta.","Segure o tempo e troque de lado."],d:"Se for difícil, apoie o joelho de baixo no chão."},
+"Agachamento":{p:["Pés na largura dos ombros, pontas levemente para fora.","Leve o quadril para trás e para baixo, como se fosse sentar.","Joelhos na direção dos pés e peito aberto.","Empurre o chão para voltar a ficar em pé."],d:"Mantenha os calcanhares sempre no chão."},
+"Agachamento na cadeira":{p:["Fique em pé de costas para uma cadeira firme.","Leve o quadril para trás e sente devagar.","Toque o assento de leve e levante usando as pernas.","Os braços à frente ajudam no equilíbrio."],d:"Use uma cadeira que não escorregue."},
+"Agachamento com salto":{p:["Faça um agachamento normal.","Empurre o chão com força e salte para cima.","Aterrisse de leve, já dobrando os joelhos para amortecer."],d:"Se sentir dor nos joelhos, troque pelo agachamento comum."},
+"Afundo (passada)":{p:["Em pé, dê um passo grande à frente.","Dobre os dois joelhos até o de trás quase tocar o chão.","Joelho da frente alinhado com o pé e tronco ereto.","Empurre o chão para voltar; depois troque de perna."],d:"Se perder o equilíbrio, apoie a mão numa parede."},
+"Ponte de glúteos":{p:["Deite de costas, com os joelhos dobrados e os pés no chão.","Contraia os glúteos e levante o quadril até formar uma linha dos ombros aos joelhos.","Segure 1 segundo no alto.","Desça devagar."],d:"O movimento vem dos glúteos; não force a lombar."}
+};
+function comoHtml(n){
+ const c=COMO[n];if(!c)return"";
+ return `<div class="alts" style="display:block"><b>Como fazer</b><ol style="margin:6px 0;padding-left:20px;font-size:14px">${c.p.map(x=>`<li>${x}</li>`).join("")}</ol><p class="note" style="margin:4px 0 8px">Dica: ${c.d}</p><a href="https://www.youtube.com/results?search_query=${encodeURIComponent("como fazer "+n)}" target="_blank" rel="noopener" style="color:var(--ac)">Ver vídeo no YouTube</a></div>`;
+}
+function pontos(){
+ if(!st.plano)return 0;
+ let p=0;
+ Object.entries(st.plano).forEach(([d,l])=>{let n=0;l.forEach((x,i)=>{if(st.chk[d+"-"+i]){p+=10;n++}});if(l.length&&n==l.length)p+=20});
+ for(let d=0;d<7;d++)atvDia(d).forEach(a=>{if(st.chk["a"+a.id+"-"+d])p+=15});
+ return p;
+}
+function total(){return(st.base||0)+pontos()}
+const NIVEIS=[[0,"Iniciante"],[100,"Ativo"],[300,"Dedicado"],[600,"Atleta"],[1000,"Lenda"]];
+function nivel(p){let n=NIVEIS[0][1];NIVEIS.forEach(x=>{if(p>=x[0])n=x[1]});return n}
+function seq(){
+ if(!st.plano)return 0;
+ let best=0,cur=0;
+ st.dias.forEach(d=>{const l=st.plano[d]||[];if(l.length&&l.every((x,i)=>st.chk[d+"-"+i])){cur++;best=Math.max(best,cur)}else cur=0});
+ return best;
+}
+function atualizaPontos(){const p=total();$("sp").textContent=p;$("sn").textContent=nivel(p);$("ss").textContent=seq();rank()}
+function codigo(){
+ const o={n:(st.eu.n||"Anônimo").slice(0,20),c:(st.eu.c||"").slice(0,30),p:total()};
+ return "TS1:"+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o))));
+}
+function lerCodigo(t){
+ try{
+  t=t.trim();if(!t.startsWith("TS1:"))return null;
+  const b=atob(t.slice(4));
+  const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,ch=>ch.charCodeAt(0))));
+  if(typeof o.n!="string"||typeof o.p!="number"||!isFinite(o.p))return null;
+  return{n:o.n.slice(0,20),c:String(o.c||"").slice(0,30),p:Math.max(0,Math.min(99999,Math.round(o.p)))};
+ }catch(e){return null}
+}
+function rank(){
+ st.eu=st.eu||{n:"",c:""};st.amigos=st.amigos||[];
+ const eu={n:st.eu.n||"Você",c:st.eu.c||"",p:total(),eu:1};
+ $("rcod").value=codigo();
+ const lista=[eu,...st.amigos].sort((a,b)=>b.p-a.p);
+ $("rlist").innerHTML=lista.map((x,i)=>`<div class="ex"><span class="t">${i+1}º</span><div class="n"><b>${esc(x.n)}${x.eu?" (você)":""}</b><small>${esc(x.c)||"sem cidade"}</small></div><b>${x.p} pts</b>${x.eu?"":`<button type="button" class="chip" data-rm="${st.amigos.indexOf(x)}">Remover</button>`}</div>`).join("");
+}
+st.eu=st.eu||{n:"",c:""};
+$("rn").value=st.eu.n||"";$("rc").value=st.eu.c||"";
+$("rn").addEventListener("input",()=>{st.eu.n=$("rn").value.trim();save();rank()});
+$("rc").addEventListener("input",()=>{st.eu.c=$("rc").value.trim();save();rank()});
+$("rlist").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.rm===undefined)return;st.amigos.splice(+b.dataset.rm,1);save();rank()});
+$("rcopy").onclick=async()=>{try{await navigator.clipboard.writeText($("rcod").value);$("rmsg").textContent="Código copiado!"}catch(e){$("rcod").select();$("rmsg").textContent="Selecione o código e copie manualmente."}};
+$("radd").onclick=()=>{
+ const o=lerCodigo($("rcol").value);
+ if(!o){$("rmsg").textContent="Código inválido. Cole o código completo, que começa com TS1:";return}
+ const k=(o.n+"|"+o.c).toLowerCase();
+ st.amigos=(st.amigos||[]).filter(a=>(a.n+"|"+a.c).toLowerCase()!=k);
+ st.amigos.push(o);$("rcol").value="";$("rmsg").textContent="Amigo adicionado!";save();rank();
+};
+rank();
+calc();render();
+</script>
+</body>
+</html>
